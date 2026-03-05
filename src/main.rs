@@ -45,27 +45,32 @@ fn start_up() {
 }
 
 fn get_whole_number(position: &str) -> i64 {
-    let mut user_input = String::new();
-    println!("Enter in {position} number:");
-
-    io::stdin()
-        .read_line(&mut user_input)
-        .expect("Didn't read line!");
-
-    user_input.trim().parse().expect("That is not a number!")
-}
-
-fn get_float_number(position: &str) -> f64 {
-    let mut user_input = String::new();
     loop {
+        let mut user_input = String::new();
         println!("Enter in {position} number:");
 
         io::stdin()
             .read_line(&mut user_input)
             .expect("Didn't read line!");
 
-        return match user_input.trim().parse().unwrap() {
-            Ok(num) => num,
+        match user_input.trim().parse::<i64>() {
+            Ok(num) => return num,
+            Err(_) => continue,
+        }
+    }
+}
+
+fn get_float_number(position: &str) -> f64 {
+    loop {
+        let mut user_input = String::new();
+        println!("Enter in {position} number:");
+
+        io::stdin()
+            .read_line(&mut user_input)
+            .expect("Didn't read line!");
+
+        match user_input.trim().parse::<f64>() {
+            Ok(num) => return num,
             Err(_) => continue,
         };
     }
